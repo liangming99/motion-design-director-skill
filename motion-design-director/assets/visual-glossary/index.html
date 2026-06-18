@@ -1,0 +1,2964 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AE Motion 术语可视化索引</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23191816'/%3E%3Cpath d='M16 42V22h10l6 12 6-12h10v20h-8V30l-6 12h-4l-6-12v12z' fill='%23fffdf8'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --paper: #f7f4ee;
+      --ink: #191816;
+      --muted: #69645d;
+      --line: #d8d1c7;
+      --panel: #fffdf8;
+      --teal: #1f7a76;
+      --coral: #c65f44;
+      --amber: #d89b2b;
+      --blue: #426b8f;
+      --green: #667f3f;
+      --shadow: 0 18px 45px rgba(25, 24, 22, 0.08);
+      --radius: 8px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      letter-spacing: 0;
+    }
+
+    button,
+    input {
+      font: inherit;
+      letter-spacing: 0;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 3px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-color: rgba(31, 122, 118, 0.45);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    .app-shell {
+      min-height: 100dvh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(247, 244, 238, 0.92);
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar-inner {
+      width: min(1360px, calc(100% - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(210px, 0.82fr) minmax(260px, 1.18fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand strong {
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search {
+      position: relative;
+    }
+
+    .search input {
+      width: 100%;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      color: var(--ink);
+      padding: 0 14px 0 42px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .search-mark {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      transform: translateY(-50%);
+      border: 2px solid var(--muted);
+      border-radius: 50%;
+    }
+
+    .search-mark::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 2px;
+      right: -6px;
+      bottom: -3px;
+      background: var(--muted);
+      transform: rotate(42deg);
+      border-radius: 999px;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .small-button {
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      color: var(--ink);
+      padding: 0 12px;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .small-button:hover {
+      border-color: var(--teal);
+    }
+
+    .small-button:active {
+      transform: scale(0.98);
+    }
+
+    .hero {
+      width: min(1360px, calc(100% - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+      gap: 32px;
+      align-items: end;
+      padding: 34px 0 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero h1 {
+      margin: 0;
+      max-width: 660px;
+      font-size: 42px;
+      line-height: 1.04;
+      font-weight: 760;
+    }
+
+    .hero p {
+      max-width: 66ch;
+      margin: 16px 0 0;
+      color: var(--muted);
+    }
+
+    .source-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      align-self: stretch;
+    }
+
+    .source-link {
+      display: block;
+      min-height: 68px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 248, 0.72);
+      padding: 12px;
+      text-decoration: none;
+      transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .source-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--teal);
+    }
+
+    .source-link b {
+      display: block;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    .source-link span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .filter-band {
+      width: min(1360px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      padding: 18px 0 12px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .filter-button {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 11px;
+      cursor: pointer;
+      transition: background 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .filter-button[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--panel);
+    }
+
+    .stats {
+      width: min(1360px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 3px 0 16px;
+    }
+
+    .grid {
+      width: min(1360px, calc(100% - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-bottom: 34px;
+    }
+
+    .term-card {
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      min-height: 430px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .term-preview {
+      height: 152px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, rgba(25, 24, 22, 0.05) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(25, 24, 22, 0.05) 1px, transparent 1px),
+        #fbf8f1;
+      background-size: 24px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .term-main {
+      padding: 14px 15px 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .category {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      border: 1px solid rgba(25, 24, 22, 0.12);
+      border-radius: 999px;
+      color: var(--muted);
+      padding: 2px 8px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .tool {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .term-title {
+      display: grid;
+      gap: 1px;
+    }
+
+    .term-title h2 {
+      margin: 0;
+      font-size: 23px;
+      line-height: 1.18;
+    }
+
+    .term-title span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .summary {
+      margin: 0;
+      color: #34302b;
+      font-size: 14px;
+    }
+
+    .term-details {
+      display: grid;
+      gap: 9px;
+      padding: 0 15px 15px;
+      align-content: end;
+    }
+
+    .detail-line {
+      display: grid;
+      grid-template-columns: 70px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      font-size: 13px;
+      color: #37332e;
+      border-top: 1px solid rgba(216, 209, 199, 0.7);
+      padding-top: 9px;
+    }
+
+    .detail-line b {
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 2px;
+    }
+
+    .tag {
+      color: var(--muted);
+      background: rgba(25, 24, 22, 0.05);
+      border-radius: 999px;
+      padding: 3px 7px;
+      font-size: 12px;
+    }
+
+    .empty-state {
+      width: min(1360px, calc(100% - 32px));
+      margin: 0 auto 40px;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      color: var(--muted);
+      background: rgba(255, 253, 248, 0.62);
+    }
+
+    .section-head {
+      width: min(1360px, calc(100% - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: end;
+      padding: 22px 0 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head:first-of-type {
+      border-top: 0;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .section-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      max-width: 74ch;
+      font-size: 14px;
+    }
+
+    .section-kicker {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .case-grid {
+      width: min(1360px, calc(100% - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      padding-bottom: 30px;
+    }
+
+    .case-card {
+      min-height: 390px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 138px auto 1fr;
+    }
+
+    .case-preview {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(31, 122, 118, 0.1), transparent 26%),
+        linear-gradient(90deg, rgba(25, 24, 22, 0.05) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(25, 24, 22, 0.05) 1px, transparent 1px),
+        #fbf8f1;
+      background-size: auto, 22px 22px, 22px 22px;
+    }
+
+    .case-stage {
+      position: absolute;
+      inset: 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    .case-body {
+      padding: 13px 14px 8px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .case-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .case-source {
+      border: 1px solid rgba(25, 24, 22, 0.12);
+      border-radius: 999px;
+      padding: 2px 7px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .case-body h3 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.22;
+    }
+
+    .case-body p {
+      margin: 0;
+      color: #37332e;
+      font-size: 13px;
+    }
+
+    .case-details {
+      display: grid;
+      align-content: end;
+      gap: 8px;
+      padding: 0 14px 14px;
+    }
+
+    .combo-line {
+      border-top: 1px solid rgba(216, 209, 199, 0.72);
+      padding-top: 8px;
+      display: grid;
+      gap: 5px;
+      font-size: 12px;
+      color: #37332e;
+    }
+
+    .combo-line b {
+      color: var(--ink);
+    }
+
+    .combo-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .combo-pills span {
+      border-radius: 999px;
+      background: rgba(25, 24, 22, 0.06);
+      color: var(--muted);
+      padding: 3px 7px;
+      font-size: 12px;
+    }
+
+    .case-empty {
+      width: min(1360px, calc(100% - 32px));
+      margin: -12px auto 26px;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      color: var(--muted);
+      background: rgba(255, 253, 248, 0.62);
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 0 28px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      width: min(1360px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .demo-stage {
+      position: absolute;
+      inset: 16px;
+      display: grid;
+      place-items: center;
+    }
+
+    .rail {
+      position: absolute;
+      left: 36px;
+      right: 36px;
+      top: 50%;
+      height: 2px;
+      background: rgba(25, 24, 22, 0.16);
+    }
+
+    .dot {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 7px 14px rgba(31, 122, 118, 0.24);
+    }
+
+    .demo-keyframe .timeline {
+      width: 76%;
+      height: 58px;
+      border-bottom: 2px solid rgba(25, 24, 22, 0.2);
+      position: relative;
+    }
+
+    .demo-keyframe .kf {
+      position: absolute;
+      bottom: -9px;
+      width: 16px;
+      height: 16px;
+      background: var(--coral);
+      transform: rotate(45deg);
+      animation: kfPulse 1.6s infinite var(--ease-out);
+    }
+
+    .demo-keyframe .kf:nth-child(1) { left: 0; animation-delay: 0s; }
+    .demo-keyframe .kf:nth-child(2) { left: 46%; animation-delay: 0.16s; }
+    .demo-keyframe .kf:nth-child(3) { right: 0; animation-delay: 0.32s; }
+
+    @keyframes kfPulse {
+      0%, 100% { transform: rotate(45deg) scale(0.78); opacity: 0.58; }
+      32% { transform: rotate(45deg) scale(1.08); opacity: 1; }
+    }
+
+    .demo-ease .dot {
+      left: 34px;
+      top: calc(50% - 9px);
+      animation: easeMove 1.7s infinite var(--ease-out);
+    }
+
+    @keyframes easeMove {
+      0% { transform: translateX(0); }
+      72%, 100% { transform: translateX(250px); }
+    }
+
+    .demo-graph svg,
+    .demo-influence svg,
+    .demo-trim svg {
+      width: 82%;
+      height: 86px;
+      overflow: visible;
+    }
+
+    .demo-graph path,
+    .demo-influence path {
+      fill: none;
+      stroke: var(--teal);
+      stroke-width: 4;
+      stroke-linecap: round;
+    }
+
+    .demo-graph .handle,
+    .demo-influence .handle {
+      stroke: rgba(25, 24, 22, 0.32);
+      stroke-width: 2;
+    }
+
+    .demo-influence .handle {
+      animation: handleSwing 2s infinite var(--ease-out);
+      transform-origin: 35px 68px;
+    }
+
+    @keyframes handleSwing {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(7deg); }
+    }
+
+    .demo-overshoot .dot {
+      left: 34px;
+      top: calc(50% - 9px);
+      animation: overshootMove 1.9s infinite var(--ease-back);
+    }
+
+    @keyframes overshootMove {
+      0% { transform: translateX(0); }
+      58% { transform: translateX(276px); }
+      78%, 100% { transform: translateX(244px); }
+    }
+
+    .demo-anticipation .block {
+      width: 70px;
+      height: 46px;
+      border-radius: var(--radius);
+      background: var(--coral);
+      animation: anticipate 1.8s infinite var(--ease-out);
+    }
+
+    @keyframes anticipate {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-28px) scaleX(0.92); }
+      58% { transform: translateX(88px) scaleX(1.04); }
+      75% { transform: translateX(70px); }
+    }
+
+    .demo-follow .tail {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .demo-follow .tail span {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius);
+      background: var(--green);
+      animation: follow 1.7s infinite var(--ease-out);
+    }
+
+    .demo-follow .tail span:nth-child(2) { animation-delay: 0.06s; opacity: 0.76; }
+    .demo-follow .tail span:nth-child(3) { animation-delay: 0.12s; opacity: 0.56; }
+    .demo-follow .tail span:nth-child(4) { animation-delay: 0.18s; opacity: 0.38; }
+
+    @keyframes follow {
+      0%, 100% { transform: translateY(18px); }
+      45% { transform: translateY(-20px); }
+    }
+
+    .demo-blur .blur-ball {
+      width: 76px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(31, 122, 118, 0), rgba(31, 122, 118, 0.78), var(--teal));
+      filter: blur(0.2px);
+      animation: blurRun 1.35s infinite var(--ease-out);
+    }
+
+    @keyframes blurRun {
+      0% { transform: translateX(-112px) scaleX(0.8); opacity: 0.4; }
+      52% { transform: translateX(82px) scaleX(1.35); opacity: 1; }
+      100% { transform: translateX(112px) scaleX(0.8); opacity: 0; }
+    }
+
+    .demo-hold .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 44px);
+      gap: 12px;
+      align-items: end;
+    }
+
+    .demo-hold .steps span {
+      display: block;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: var(--blue);
+      animation: holdStep 2s infinite steps(1, end);
+    }
+
+    .demo-hold .steps span:nth-child(1) { height: 24px; animation-delay: 0s; }
+    .demo-hold .steps span:nth-child(2) { height: 46px; animation-delay: 0.18s; }
+    .demo-hold .steps span:nth-child(3) { height: 66px; animation-delay: 0.36s; }
+    .demo-hold .steps span:nth-child(4) { height: 38px; animation-delay: 0.54s; }
+
+    @keyframes holdStep {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+
+    .demo-anchor .shape {
+      position: relative;
+      width: 88px;
+      height: 56px;
+      border-radius: var(--radius);
+      background: var(--amber);
+      transform-origin: 16px 44px;
+      animation: anchorSpin 2s infinite var(--ease-out);
+    }
+
+    .demo-anchor .pin {
+      position: absolute;
+      left: 9px;
+      bottom: 5px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    @keyframes anchorSpin {
+      0%, 100% { transform: rotate(-16deg); }
+      50% { transform: rotate(18deg); }
+    }
+
+    .demo-null .orbit {
+      position: relative;
+      width: 150px;
+      height: 86px;
+      animation: nullMove 2s infinite var(--ease-out);
+    }
+
+    .demo-null .center {
+      position: absolute;
+      left: 66px;
+      top: 34px;
+      width: 18px;
+      height: 18px;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    .demo-null .child {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius);
+      background: var(--teal);
+    }
+
+    .demo-null .child.a { left: 10px; top: 10px; }
+    .demo-null .child.b { right: 8px; top: 4px; background: var(--coral); }
+    .demo-null .child.c { left: 56px; bottom: 0; background: var(--amber); }
+
+    @keyframes nullMove {
+      0%, 100% { transform: translateX(-18px) rotate(-5deg); }
+      50% { transform: translateX(28px) rotate(6deg); }
+    }
+
+    .demo-parent .parent-box {
+      position: relative;
+      width: 170px;
+      height: 82px;
+      animation: parentShift 1.8s infinite var(--ease-out);
+    }
+
+    .demo-parent .parent-box::before {
+      content: "";
+      position: absolute;
+      left: 34px;
+      right: 34px;
+      top: 42px;
+      height: 2px;
+      background: rgba(25, 24, 22, 0.24);
+    }
+
+    .demo-parent .node {
+      position: absolute;
+      width: 46px;
+      height: 36px;
+      border-radius: var(--radius);
+      background: var(--blue);
+    }
+
+    .demo-parent .node:nth-child(1) { left: 0; top: 20px; background: var(--ink); }
+    .demo-parent .node:nth-child(2) { left: 62px; top: 0; }
+    .demo-parent .node:nth-child(3) { right: 0; bottom: 0; background: var(--green); }
+
+    @keyframes parentShift {
+      0%, 100% { transform: translateX(-20px); }
+      50% { transform: translateX(24px); }
+    }
+
+    .demo-precomp .comp {
+      width: 190px;
+      height: 96px;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      align-items: end;
+      background: rgba(255, 253, 248, 0.86);
+      animation: precompLift 1.8s infinite var(--ease-out);
+    }
+
+    .demo-precomp .comp span {
+      display: block;
+      border-radius: var(--radius);
+      background: var(--teal);
+    }
+
+    .demo-precomp .comp span:nth-child(1) { height: 26px; }
+    .demo-precomp .comp span:nth-child(2) { height: 52px; background: var(--coral); }
+    .demo-precomp .comp span:nth-child(3) { height: 38px; background: var(--amber); }
+
+    @keyframes precompLift {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.02); }
+    }
+
+    .demo-matte .matte-row,
+    .demo-mask .mask-row {
+      position: relative;
+      width: 210px;
+      height: 72px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: linear-gradient(90deg, var(--teal), var(--amber), var(--coral));
+    }
+
+    .demo-matte .cover {
+      position: absolute;
+      inset: 0;
+      background: var(--panel);
+      -webkit-mask: radial-gradient(circle 38px at var(--x, 20%) 50%, transparent 98%, #000 100%);
+      mask: radial-gradient(circle 38px at var(--x, 20%) 50%, transparent 98%, #000 100%);
+      animation: matteSweep 2s infinite var(--ease-out);
+    }
+
+    @keyframes matteSweep {
+      0%, 100% { --x: 18%; }
+      50% { --x: 78%; }
+    }
+
+    .demo-mask .reveal {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 253, 248, 0.9);
+      transform-origin: left center;
+      animation: maskReveal 1.8s infinite var(--ease-out);
+    }
+
+    @keyframes maskReveal {
+      0% { transform: scaleX(1); }
+      55%, 100% { transform: scaleX(0.08); }
+    }
+
+    .demo-trim path {
+      fill: none;
+      stroke: var(--teal);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      animation: trimDraw 1.8s infinite var(--ease-out);
+    }
+
+    @keyframes trimDraw {
+      0% { stroke-dashoffset: 240; }
+      65%, 100% { stroke-dashoffset: 0; }
+    }
+
+    .demo-repeater .repeaters {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .demo-repeater .repeaters span {
+      width: 16px;
+      height: 64px;
+      border-radius: 999px;
+      background: var(--teal);
+      transform-origin: bottom center;
+      animation: repeaterWave 1.3s infinite var(--ease-out);
+    }
+
+    .demo-repeater .repeaters span:nth-child(2) { animation-delay: 0.08s; background: var(--blue); }
+    .demo-repeater .repeaters span:nth-child(3) { animation-delay: 0.16s; background: var(--amber); }
+    .demo-repeater .repeaters span:nth-child(4) { animation-delay: 0.24s; background: var(--coral); }
+    .demo-repeater .repeaters span:nth-child(5) { animation-delay: 0.32s; background: var(--green); }
+
+    @keyframes repeaterWave {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1); }
+    }
+
+    .demo-morph .morph {
+      width: 84px;
+      height: 84px;
+      background: var(--coral);
+      animation: morphShape 2s infinite var(--ease-out);
+    }
+
+    @keyframes morphShape {
+      0%, 100% { border-radius: 8px; transform: rotate(0); }
+      50% { border-radius: 50%; transform: rotate(45deg); }
+    }
+
+    .demo-expression .wiggle {
+      position: relative;
+      width: 170px;
+      height: 80px;
+    }
+
+    .demo-expression .wiggle span {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--teal);
+      animation: wiggle 720ms infinite linear;
+    }
+
+    .demo-expression .wiggle span:nth-child(1) { left: 12px; top: 22px; }
+    .demo-expression .wiggle span:nth-child(2) { left: 74px; top: 8px; background: var(--amber); animation-delay: -180ms; }
+    .demo-expression .wiggle span:nth-child(3) { right: 12px; bottom: 18px; background: var(--coral); animation-delay: -320ms; }
+
+    @keyframes wiggle {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(8px, -7px); }
+      50% { transform: translate(-5px, 6px); }
+      75% { transform: translate(6px, 5px); }
+    }
+
+    .demo-kinetic .word {
+      font-weight: 800;
+      font-size: 31px;
+      animation: kineticPop 1.6s infinite var(--ease-back);
+    }
+
+    @keyframes kineticPop {
+      0% { transform: translateY(22px) scale(0.84); opacity: 0; }
+      36%, 72% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-16px) scale(0.98); opacity: 0; }
+    }
+
+    .demo-typeon .type-text {
+      width: 11ch;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 2px solid var(--ink);
+      font-weight: 760;
+      font-size: 24px;
+      animation: typing 2s steps(11, end) infinite, caret 600ms steps(1, end) infinite;
+    }
+
+    @keyframes typing {
+      0% { width: 0; }
+      58%, 100% { width: 11ch; }
+    }
+
+    @keyframes caret {
+      50% { border-color: transparent; }
+    }
+
+    .demo-textanim .letters {
+      display: flex;
+      gap: 4px;
+      font-size: 28px;
+      font-weight: 780;
+    }
+
+    .demo-textanim .letters span {
+      animation: letterRise 1.4s infinite var(--ease-out);
+    }
+
+    .demo-textanim .letters span:nth-child(2) { animation-delay: 0.05s; }
+    .demo-textanim .letters span:nth-child(3) { animation-delay: 0.1s; }
+    .demo-textanim .letters span:nth-child(4) { animation-delay: 0.15s; }
+    .demo-textanim .letters span:nth-child(5) { animation-delay: 0.2s; }
+
+    @keyframes letterRise {
+      0% { transform: translateY(24px); opacity: 0; }
+      42%, 78% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-10px); opacity: 0; }
+    }
+
+    .demo-stagger .bars {
+      display: flex;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .demo-stagger .bars span {
+      display: block;
+      width: 28px;
+      height: 70px;
+      border-radius: var(--radius);
+      background: var(--teal);
+      animation: staggerUp 1.4s infinite var(--ease-out);
+    }
+
+    .demo-stagger .bars span:nth-child(2) { animation-delay: 0.08s; background: var(--blue); }
+    .demo-stagger .bars span:nth-child(3) { animation-delay: 0.16s; background: var(--amber); }
+    .demo-stagger .bars span:nth-child(4) { animation-delay: 0.24s; background: var(--coral); }
+
+    @keyframes staggerUp {
+      0% { transform: translateY(28px); opacity: 0; }
+      45%, 80% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-8px); opacity: 0; }
+    }
+
+    .demo-range .range-text {
+      position: relative;
+      font-size: 24px;
+      font-weight: 760;
+      color: rgba(25, 24, 22, 0.28);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .demo-range .range-text::after {
+      content: "Range Selector";
+      position: absolute;
+      inset: 0;
+      width: 0;
+      color: var(--ink);
+      overflow: hidden;
+      animation: rangeSweep 2s infinite var(--ease-out);
+    }
+
+    @keyframes rangeSweep {
+      0% { width: 0; }
+      60%, 100% { width: 100%; }
+    }
+
+    .demo-ui .mockup {
+      width: 206px;
+      height: 104px;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 10px;
+      background: var(--panel);
+      animation: uiFloat 2s infinite var(--ease-out);
+    }
+
+    .demo-ui .thumb {
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--teal), var(--amber));
+    }
+
+    .demo-ui .lines {
+      display: grid;
+      gap: 7px;
+      align-content: center;
+    }
+
+    .demo-ui .lines span {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(25, 24, 22, 0.18);
+      animation: uiLine 1.8s infinite var(--ease-out);
+    }
+
+    .demo-ui .lines span:nth-child(2) { width: 78%; animation-delay: 0.08s; }
+    .demo-ui .lines span:nth-child(3) { width: 54%; animation-delay: 0.16s; }
+
+    @keyframes uiFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes uiLine {
+      0% { transform: scaleX(0.35); transform-origin: left center; opacity: 0.4; }
+      50%, 100% { transform: scaleX(1); opacity: 1; }
+    }
+
+    .demo-cursor .screen {
+      position: relative;
+      width: 196px;
+      height: 94px;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+
+    .demo-cursor .target {
+      position: absolute;
+      right: 22px;
+      top: 30px;
+      width: 64px;
+      height: 32px;
+      border-radius: var(--radius);
+      background: var(--teal);
+    }
+
+    .demo-cursor .pointer {
+      position: absolute;
+      left: 32px;
+      top: 40px;
+      width: 0;
+      height: 0;
+      border-left: 12px solid var(--ink);
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      transform: rotate(28deg);
+      animation: cursorMove 1.8s infinite var(--ease-out);
+    }
+
+    @keyframes cursorMove {
+      0% { transform: translate(0, 0) rotate(28deg); }
+      58%, 100% { transform: translate(94px, -14px) rotate(28deg); }
+    }
+
+    .demo-click .click-button {
+      position: relative;
+      width: 112px;
+      height: 46px;
+      border-radius: var(--radius);
+      background: var(--ink);
+      color: var(--panel);
+      display: grid;
+      place-items: center;
+      font-weight: 740;
+      animation: buttonPress 1.6s infinite var(--ease-out);
+    }
+
+    .demo-click .click-button::after {
+      content: "";
+      position: absolute;
+      inset: -9px;
+      border: 2px solid var(--teal);
+      border-radius: var(--radius);
+      opacity: 0;
+      animation: clickRipple 1.6s infinite var(--ease-out);
+    }
+
+    @keyframes buttonPress {
+      0%, 100% { transform: scale(1); }
+      42% { transform: scale(0.96); }
+    }
+
+    @keyframes clickRipple {
+      36% { opacity: 0.75; transform: scale(0.9); }
+      70%, 100% { opacity: 0; transform: scale(1.12); }
+    }
+
+    .demo-progress .progress-wrap {
+      width: 220px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .demo-progress .cells {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .demo-progress .cells span {
+      height: 28px;
+      border: 1px solid rgba(25, 24, 22, 0.18);
+      border-radius: var(--radius);
+      background: var(--panel);
+      animation: cellBeat 2.4s infinite steps(1, end);
+    }
+
+    .demo-progress .cells span:nth-child(2) { animation-delay: 0.35s; }
+    .demo-progress .cells span:nth-child(3) { animation-delay: 0.7s; }
+    .demo-progress .cells span:nth-child(4) { animation-delay: 1.05s; }
+
+    .demo-progress .bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(25, 24, 22, 0.12);
+      overflow: hidden;
+    }
+
+    .demo-progress .bar span {
+      display: block;
+      height: 100%;
+      background: var(--coral);
+      transform-origin: left center;
+      animation: progressFill 2.4s infinite linear;
+    }
+
+    @keyframes cellBeat {
+      0%, 100% { background: var(--panel); }
+      50% { background: var(--ink); }
+    }
+
+    @keyframes progressFill {
+      0% { transform: scaleX(0.04); }
+      100% { transform: scaleX(1); }
+    }
+
+    .demo-camera .scene {
+      width: 210px;
+      height: 104px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #dbe7df, #f4d09f);
+      position: relative;
+      overflow: hidden;
+      animation: cameraPush 2.2s infinite var(--ease-out);
+    }
+
+    .demo-camera .scene span {
+      position: absolute;
+      bottom: 0;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: var(--ink);
+    }
+
+    .demo-camera .scene span:nth-child(1) { left: 24px; width: 38px; height: 48px; }
+    .demo-camera .scene span:nth-child(2) { left: 82px; width: 54px; height: 72px; background: var(--teal); }
+    .demo-camera .scene span:nth-child(3) { right: 26px; width: 34px; height: 40px; background: var(--coral); }
+
+    @keyframes cameraPush {
+      0%, 100% { transform: scale(1); }
+      55% { transform: scale(1.14); }
+    }
+
+    .demo-parallax .layers {
+      position: relative;
+      width: 220px;
+      height: 104px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: #ecdfc5;
+    }
+
+    .demo-parallax .layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 54px;
+      border-radius: 50% 50% 0 0;
+      background: var(--green);
+      animation: para 2s infinite var(--ease-out);
+    }
+
+    .demo-parallax .layer:nth-child(2) {
+      height: 74px;
+      background: rgba(31, 122, 118, 0.78);
+      animation-duration: 2.3s;
+    }
+
+    .demo-parallax .layer:nth-child(3) {
+      height: 96px;
+      background: rgba(198, 95, 68, 0.78);
+      animation-duration: 2.7s;
+    }
+
+    @keyframes para {
+      0%, 100% { transform: translateX(-18px); }
+      50% { transform: translateX(22px); }
+    }
+
+    .demo-match .match-stage {
+      width: 200px;
+      height: 96px;
+      position: relative;
+    }
+
+    .demo-match .circle,
+    .demo-match .square {
+      position: absolute;
+      top: 28px;
+      width: 42px;
+      height: 42px;
+      animation: matchMove 1.8s infinite var(--ease-out);
+    }
+
+    .demo-match .circle {
+      left: 14px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .demo-match .square {
+      right: 14px;
+      border-radius: var(--radius);
+      background: var(--coral);
+      animation-direction: reverse;
+    }
+
+    @keyframes matchMove {
+      0%, 100% { transform: translateX(0) scale(1); }
+      50% { transform: translateX(66px) scale(1.1); }
+    }
+
+    .demo-microfade .fade-stack {
+      position: relative;
+      width: 190px;
+      height: 92px;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .demo-microfade .fade-stack span {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--panel);
+      font-weight: 760;
+      background: var(--ink);
+      animation: microA 1.8s infinite steps(1, end);
+    }
+
+    .demo-microfade .fade-stack span:nth-child(2) {
+      background: var(--teal);
+      animation: microB 1.8s infinite steps(1, end);
+    }
+
+    @keyframes microA {
+      0%, 48% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes microB {
+      0%, 48% { opacity: 0; }
+      50%, 100% { opacity: 1; }
+    }
+
+    .demo-lottie .icon-loop {
+      width: 92px;
+      height: 92px;
+      border: 4px solid rgba(25, 24, 22, 0.16);
+      border-top-color: var(--teal);
+      border-right-color: var(--coral);
+      border-radius: 50%;
+      animation: iconLoop 1.25s infinite linear;
+    }
+
+    @keyframes iconLoop {
+      to { transform: rotate(360deg); }
+    }
+
+    .demo-gsap .timeline-ui {
+      width: 218px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .demo-gsap .track {
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(25, 24, 22, 0.1);
+      overflow: hidden;
+    }
+
+    .demo-gsap .track span {
+      display: block;
+      height: 100%;
+      width: 54%;
+      border-radius: 999px;
+      background: var(--teal);
+      transform-origin: left center;
+      animation: timelineTrack 2s infinite var(--ease-out);
+    }
+
+    .demo-gsap .track:nth-child(2) span { background: var(--coral); animation-delay: 0.16s; }
+    .demo-gsap .track:nth-child(3) span { background: var(--amber); animation-delay: 0.32s; }
+
+    @keyframes timelineTrack {
+      0% { transform: translateX(-60%) scaleX(0.6); }
+      58%, 100% { transform: translateX(88%) scaleX(0.9); }
+    }
+
+    .demo-framer .layout-box {
+      width: 178px;
+      height: 100px;
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      gap: 10px;
+      align-items: center;
+      animation: layoutMorph 2.2s infinite var(--ease-out);
+    }
+
+    .demo-framer .tile {
+      border-radius: var(--radius);
+      background: var(--blue);
+      min-height: 48px;
+    }
+
+    .demo-framer .tile:nth-child(2) {
+      background: var(--coral);
+      min-height: 74px;
+    }
+
+    @keyframes layoutMorph {
+      0%, 100% { grid-template-columns: 68px 1fr; width: 178px; }
+      50% { grid-template-columns: 1fr 68px; width: 204px; }
+    }
+
+    .demo-rive .state-machine {
+      width: 202px;
+      height: 96px;
+      position: relative;
+    }
+
+    .demo-rive .state {
+      position: absolute;
+      width: 58px;
+      height: 34px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: var(--panel);
+      border: 2px solid var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .demo-rive .state:nth-child(1) { left: 0; top: 30px; }
+    .demo-rive .state:nth-child(2) { left: 72px; top: 0; border-color: var(--teal); }
+    .demo-rive .state:nth-child(3) { right: 0; bottom: 0; border-color: var(--coral); }
+    .demo-rive .pulse {
+      position: absolute;
+      left: 24px;
+      top: 41px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--amber);
+      animation: statePulse 2s infinite var(--ease-out);
+    }
+
+    @keyframes statePulse {
+      0% { transform: translate(0, 0); }
+      50% { transform: translate(74px, -30px); }
+      100% { transform: translate(154px, 30px); }
+    }
+
+    .demo-cavalry .nodes {
+      width: 206px;
+      height: 98px;
+      position: relative;
+    }
+
+    .demo-cavalry .nodes::before {
+      content: "";
+      position: absolute;
+      inset: 16px 28px;
+      border-top: 2px solid rgba(25, 24, 22, 0.22);
+      border-bottom: 2px solid rgba(25, 24, 22, 0.22);
+      transform: skewY(-12deg);
+    }
+
+    .demo-cavalry .nodes span {
+      position: absolute;
+      width: 52px;
+      height: 30px;
+      border-radius: var(--radius);
+      background: var(--ink);
+      animation: nodeGlow 1.8s infinite var(--ease-out);
+    }
+
+    .demo-cavalry .nodes span:nth-child(1) { left: 0; top: 10px; }
+    .demo-cavalry .nodes span:nth-child(2) { left: 78px; top: 34px; background: var(--teal); animation-delay: 0.16s; }
+    .demo-cavalry .nodes span:nth-child(3) { right: 0; bottom: 12px; background: var(--coral); animation-delay: 0.32s; }
+
+    @keyframes nodeGlow {
+      0%, 100% { transform: scale(0.94); opacity: 0.72; }
+      50% { transform: scale(1); opacity: 1; }
+    }
+
+    .demo-c4d .cube {
+      width: 82px;
+      height: 82px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: cubeTurn 2.2s infinite linear;
+    }
+
+    .demo-c4d .cube span {
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--ink);
+      background: rgba(31, 122, 118, 0.18);
+    }
+
+    .demo-c4d .cube span:nth-child(1) { transform: translateZ(32px); }
+    .demo-c4d .cube span:nth-child(2) { transform: rotateY(90deg) translateZ(32px); background: rgba(198, 95, 68, 0.18); }
+    .demo-c4d .cube span:nth-child(3) { transform: rotateX(90deg) translateZ(32px); background: rgba(216, 155, 43, 0.18); }
+
+    @keyframes cubeTurn {
+      from { transform: rotateX(-18deg) rotateY(0deg); }
+      to { transform: rotateX(-18deg) rotateY(360deg); }
+    }
+
+    .case-container-transform .mini-card {
+      position: absolute;
+      width: 82px;
+      height: 58px;
+      border-radius: var(--radius);
+      background: var(--teal);
+      box-shadow: 0 10px 24px rgba(31, 122, 118, 0.22);
+      animation: containerMorph 2.2s infinite var(--ease-out);
+    }
+
+    .case-container-transform .mini-card::before,
+    .case-container-transform .mini-card::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.74);
+      animation: containerLines 2.2s infinite var(--ease-out);
+    }
+
+    .case-container-transform .mini-card::before { top: 17px; }
+    .case-container-transform .mini-card::after { top: 34px; width: 46%; }
+
+    @keyframes containerMorph {
+      0%, 100% { transform: translate(-58px, 16px) scale(0.72); width: 82px; height: 58px; border-radius: 8px; }
+      45%, 78% { transform: translate(0, 0) scale(1); width: 184px; height: 94px; border-radius: 8px; }
+    }
+
+    @keyframes containerLines {
+      0% { opacity: 0; transform: translateY(8px); }
+      44%, 82% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-4px); }
+    }
+
+    .case-shared-axis .axis-frame,
+    .case-fade-through .fade-frame {
+      width: 190px;
+      height: 86px;
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 2px solid var(--ink);
+      background: var(--panel);
+    }
+
+    .case-shared-axis .screen {
+      position: absolute;
+      inset: 10px;
+      border-radius: var(--radius);
+      background: var(--blue);
+      animation: axisA 2.2s infinite var(--ease-out);
+    }
+
+    .case-shared-axis .screen:nth-child(2) {
+      background: var(--coral);
+      animation-name: axisB;
+    }
+
+    @keyframes axisA {
+      0%, 43% { transform: translateX(0); opacity: 1; }
+      72%, 100% { transform: translateX(-42px); opacity: 0; }
+    }
+
+    @keyframes axisB {
+      0%, 43% { transform: translateX(42px); opacity: 0; }
+      72%, 100% { transform: translateX(0); opacity: 1; }
+    }
+
+    .case-fade-through .pane {
+      position: absolute;
+      inset: 10px;
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 10px;
+      align-items: center;
+      animation: fadeThroughA 2.3s infinite var(--ease-out);
+    }
+
+    .case-fade-through .pane:nth-child(2) {
+      grid-template-columns: 1fr 58px;
+      animation-name: fadeThroughB;
+    }
+
+    .case-fade-through span {
+      display: block;
+      height: 42px;
+      border-radius: var(--radius);
+      background: var(--teal);
+    }
+
+    .case-fade-through i {
+      display: grid;
+      gap: 8px;
+    }
+
+    .case-fade-through i::before,
+    .case-fade-through i::after {
+      content: "";
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(25, 24, 22, 0.2);
+    }
+
+    @keyframes fadeThroughA {
+      0%, 42% { opacity: 1; transform: scale(1); }
+      56%, 100% { opacity: 0; transform: scale(0.96); }
+    }
+
+    @keyframes fadeThroughB {
+      0%, 50% { opacity: 0; transform: scale(1.03); }
+      68%, 100% { opacity: 1; transform: scale(1); }
+    }
+
+    .case-fluent-connected .fluent-stage {
+      width: 214px;
+      height: 96px;
+      position: relative;
+    }
+
+    .case-fluent-connected .surface {
+      position: absolute;
+      width: 76px;
+      height: 48px;
+      border-radius: var(--radius);
+      background: var(--blue);
+      box-shadow: 0 12px 24px rgba(66, 107, 143, 0.22);
+      animation: fluentSurface 2.1s infinite var(--ease-out);
+    }
+
+    .case-fluent-connected .surface:nth-child(1) { left: 12px; top: 32px; }
+    .case-fluent-connected .surface:nth-child(2) { right: 12px; top: 14px; background: var(--teal); animation-delay: 0.12s; }
+    .case-fluent-connected .line {
+      position: absolute;
+      left: 86px;
+      top: 48px;
+      width: 42px;
+      height: 2px;
+      background: rgba(25, 24, 22, 0.24);
+      transform-origin: left center;
+      animation: fluentLine 2.1s infinite var(--ease-out);
+    }
+
+    @keyframes fluentSurface {
+      0%, 100% { transform: translateY(6px) scale(0.94); opacity: 0.72; }
+      50% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    @keyframes fluentLine {
+      0%, 100% { transform: scaleX(0.35); opacity: 0.25; }
+      50% { transform: scaleX(1); opacity: 1; }
+    }
+
+    .case-command-menu .menu-shell {
+      width: 206px;
+      height: 96px;
+      position: relative;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(25, 24, 22, 0.08), transparent);
+      overflow: hidden;
+    }
+
+    .case-command-menu .menu {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 10px;
+      height: 58px;
+      border-radius: var(--radius);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 34px rgba(25, 24, 22, 0.16);
+      display: grid;
+      gap: 7px;
+      padding: 11px;
+      animation: menuRise 2s infinite var(--ease-out);
+    }
+
+    .case-command-menu .menu span {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(25, 24, 22, 0.2);
+    }
+
+    @keyframes menuRise {
+      0% { transform: translateY(44px); opacity: 0; }
+      38%, 78% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(20px); opacity: 0; }
+    }
+
+    .case-carbon-grid .carbon-grid {
+      width: 192px;
+      height: 92px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      align-items: end;
+    }
+
+    .case-carbon-grid .carbon-grid span {
+      display: block;
+      height: 42px;
+      border-radius: 3px;
+      background: var(--ink);
+      animation: carbonGrid 1.8s infinite var(--ease-out);
+    }
+
+    .case-carbon-grid .carbon-grid span:nth-child(2) { height: 74px; background: var(--teal); animation-delay: 0.08s; }
+    .case-carbon-grid .carbon-grid span:nth-child(3) { height: 56px; background: var(--blue); animation-delay: 0.16s; }
+    .case-carbon-grid .carbon-grid span:nth-child(4) { height: 66px; background: var(--coral); animation-delay: 0.24s; }
+
+    @keyframes carbonGrid {
+      0%, 100% { transform: translateY(18px); opacity: 0.54; }
+      48% { transform: translateY(0); opacity: 1; }
+    }
+
+    .case-carbon-alert .toast {
+      width: 204px;
+      min-height: 64px;
+      border-left: 5px solid var(--teal);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: 0 16px 28px rgba(25, 24, 22, 0.14);
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+      animation: toastDrop 2.2s infinite var(--ease-out);
+    }
+
+    .case-carbon-alert .toast span {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(25, 24, 22, 0.22);
+    }
+
+    .case-carbon-alert .toast span:nth-child(2) { width: 62%; }
+
+    @keyframes toastDrop {
+      0% { transform: translateY(-42px); opacity: 0; }
+      36%, 82% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-16px); opacity: 0; }
+    }
+
+    .case-reduced-motion .reduced {
+      width: 214px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .case-reduced-motion .mode {
+      height: 82px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .case-reduced-motion .mode::before {
+      content: "";
+      position: absolute;
+      left: 22px;
+      top: 22px;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius);
+      background: var(--coral);
+      animation: reduceZoom 2s infinite var(--ease-out);
+    }
+
+    .case-reduced-motion .mode:nth-child(2)::before {
+      background: var(--teal);
+      animation-name: reduceFade;
+    }
+
+    @keyframes reduceZoom {
+      0%, 100% { transform: scale(0.7); opacity: 0.55; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    @keyframes reduceFade {
+      0%, 100% { transform: none; opacity: 0.25; }
+      50% { transform: none; opacity: 1; }
+    }
+
+    .case-ai-flow .ai-demo {
+      width: 214px;
+      height: 96px;
+      position: relative;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      background: var(--panel);
+      padding: 12px;
+    }
+
+    .case-ai-flow .prompt {
+      height: 20px;
+      width: 0;
+      border-radius: 999px;
+      background: var(--teal);
+      animation: aiType 2.4s infinite steps(8, end);
+    }
+
+    .case-ai-flow .cursor {
+      position: absolute;
+      left: 32px;
+      top: 44px;
+      width: 0;
+      height: 0;
+      border-left: 11px solid var(--ink);
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      animation: aiCursor 2.4s infinite var(--ease-out);
+    }
+
+    .case-ai-flow .result {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .case-ai-flow .result span {
+      height: 18px;
+      border-radius: 4px;
+      background: var(--amber);
+      animation: aiReveal 2.4s infinite var(--ease-out);
+    }
+
+    .case-ai-flow .result span:nth-child(2) { animation-delay: 0.08s; background: var(--blue); }
+    .case-ai-flow .result span:nth-child(3) { animation-delay: 0.16s; background: var(--coral); }
+    .case-ai-flow .result span:nth-child(4) { animation-delay: 0.24s; background: var(--green); }
+
+    @keyframes aiType {
+      0% { width: 0; }
+      35%, 100% { width: 138px; }
+    }
+
+    @keyframes aiCursor {
+      0%, 36% { transform: translate(0, 0); }
+      58%, 100% { transform: translate(142px, -22px); }
+    }
+
+    @keyframes aiReveal {
+      0%, 58% { transform: translateY(16px); opacity: 0; }
+      78%, 100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .case-dashboard .dash {
+      width: 214px;
+      height: 96px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .case-dashboard .metric {
+      border-radius: var(--radius);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 10px;
+      display: grid;
+      align-content: end;
+      gap: 8px;
+      animation: dashMetric 1.9s infinite var(--ease-out);
+    }
+
+    .case-dashboard .metric:nth-child(2) { animation-delay: 0.12s; }
+    .case-dashboard .metric:nth-child(3) { animation-delay: 0.24s; }
+    .case-dashboard .metric:nth-child(4) { animation-delay: 0.36s; }
+
+    .case-dashboard .metric span {
+      display: block;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--teal);
+    }
+
+    .case-dashboard .metric span:nth-child(2) { width: 58%; background: rgba(25, 24, 22, 0.2); }
+
+    @keyframes dashMetric {
+      0% { transform: translateY(18px); opacity: 0; }
+      42%, 82% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-6px); opacity: 0; }
+    }
+
+    .case-logo .logo-mark {
+      width: 98px;
+      height: 98px;
+      border-radius: 50%;
+      position: relative;
+      border: 7px solid transparent;
+      border-top-color: var(--teal);
+      border-right-color: var(--coral);
+      animation: logoSpin 2s infinite var(--ease-out);
+    }
+
+    .case-logo .logo-mark::after {
+      content: "";
+      position: absolute;
+      inset: 20px;
+      border-radius: 8px;
+      background: var(--ink);
+      animation: logoCore 2s infinite var(--ease-back);
+    }
+
+    @keyframes logoSpin {
+      0% { transform: rotate(-80deg) scale(0.82); opacity: 0.4; }
+      54%, 100% { transform: rotate(270deg) scale(1); opacity: 1; }
+    }
+
+    @keyframes logoCore {
+      0%, 42% { transform: scale(0.42) rotate(0); opacity: 0; }
+      70%, 100% { transform: scale(1) rotate(45deg); opacity: 1; }
+    }
+
+    .case-scroll-story .scroll-stack {
+      width: 214px;
+      height: 96px;
+      position: relative;
+    }
+
+    .case-scroll-story .panel {
+      position: absolute;
+      width: 128px;
+      height: 70px;
+      border-radius: var(--radius);
+      background: var(--teal);
+      box-shadow: 0 14px 26px rgba(25, 24, 22, 0.12);
+      animation: stackMove 2.4s infinite var(--ease-out);
+    }
+
+    .case-scroll-story .panel:nth-child(1) { left: 8px; top: 20px; }
+    .case-scroll-story .panel:nth-child(2) { left: 44px; top: 12px; background: var(--amber); animation-delay: 0.14s; }
+    .case-scroll-story .panel:nth-child(3) { right: 8px; top: 4px; background: var(--coral); animation-delay: 0.28s; }
+    .case-scroll-story .progress-path {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 4px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(25, 24, 22, 0.14);
+      overflow: hidden;
+    }
+
+    .case-scroll-story .progress-path span {
+      display: block;
+      height: 100%;
+      background: var(--ink);
+      transform-origin: left center;
+      animation: stackProgress 2.4s infinite linear;
+    }
+
+    @keyframes stackMove {
+      0%, 100% { transform: translateY(22px) scale(0.9); opacity: 0.45; }
+      50% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    @keyframes stackProgress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    body.motion-paused *,
+    body.motion-paused *::before,
+    body.motion-paused *::after {
+      animation-play-state: paused !important;
+      transition-duration: 0ms !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .topbar-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        justify-content: flex-start;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .case-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .source-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .case-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .case-card {
+        min-height: auto;
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .term-card {
+        min-height: auto;
+      }
+
+      .detail-line {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .stats {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <strong>AE Motion 术语索引</strong>
+          <span>术语、观感、AE 做法、替代路径</span>
+        </div>
+        <label class="search" for="searchInput">
+          <span class="search-mark" aria-hidden="true"></span>
+          <input id="searchInput" type="search" placeholder="搜索术语：缓动、遮罩、文字..." autocomplete="off" />
+        </label>
+        <div class="toolbar">
+          <button class="small-button" id="pauseButton" type="button" aria-pressed="false">暂停动效</button>
+          <button class="small-button" id="resetButton" type="button">重置</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="pageTitle">
+        <div>
+          <h1 id="pageTitle">把 motion 术语变成<br>能看懂、能复刻的动作索引。</h1>
+          <p>这份索引偏向 AE 制作和产品演示视频：从 Graph Editor、Track Matte、Text Animator 到 UI mockup、Animated Cursor，再补充 Lottie、GSAP、Rive、Cavalry 等其他实现路径。</p>
+        </div>
+        <div class="source-strip" aria-label="参考学习站点">
+          <a class="source-link" href="https://easings.net/" target="_blank" rel="noreferrer">
+            <b>Easing Functions Cheat Sheet</b>
+            <span>缓动曲线、CSS 示例、曲线形态对照</span>
+          </a>
+          <a class="source-link" href="https://m3.material.io/styles/motion/overview" target="_blank" rel="noreferrer">
+            <b>Google Material Motion</b>
+            <span>容器变换、共享轴、淡入淡出、组件转场</span>
+          </a>
+          <a class="source-link" href="https://easingwizard.com/" target="_blank" rel="noreferrer">
+            <b>Easing Wizard</b>
+            <span>Bezier、Spring、Bounce、Overshoot 实时预览</span>
+          </a>
+          <a class="source-link" href="https://fluent2.microsoft.design/motion" target="_blank" rel="noreferrer">
+            <b>Microsoft Fluent Motion</b>
+            <span>空间、层级、反馈、连接动效</span>
+          </a>
+          <a class="source-link" href="https://www.schoolofmotion.com/blog/motion-design-dictionary" target="_blank" rel="noreferrer">
+            <b>School of Motion Dictionary</b>
+            <span>英文 MoGraph 术语表，覆盖 AE、C4D、合成</span>
+          </a>
+          <a class="source-link" href="https://carbondesignsystem.com/elements/motion/overview/" target="_blank" rel="noreferrer">
+            <b>IBM Carbon Motion</b>
+            <span>Productive / Expressive 动效、节奏与可访问性</span>
+          </a>
+          <a class="source-link" href="https://helpx.adobe.com/animate/using/visual-glossary.html" target="_blank" rel="noreferrer">
+            <b>Adobe Animate Visual Glossary</b>
+            <span>官方视觉术语库，可借鉴组织方式</span>
+          </a>
+          <a class="source-link" href="https://developer.apple.com/design/human-interface-guidelines/motion" target="_blank" rel="noreferrer">
+            <b>Apple HIG Motion</b>
+            <span>系统动效、空间连续性、Reduce Motion</span>
+          </a>
+        </div>
+      </section>
+
+      <nav class="filter-band" id="filters" aria-label="术语分类"></nav>
+      <div class="stats">
+        <span id="resultCount"></span>
+        <span>优先学习组合：Kinetic Typography + Graph Editor + Stagger + Mask Reveal + UI Mockup</span>
+      </div>
+      <section class="section-head" aria-labelledby="caseTitle">
+        <div>
+          <h2 id="caseTitle">热门组合案例</h2>
+          <p>大厂和社区常见 motion 往往不是单个效果，而是多个基础术语按任务组合：导航、弹窗、列表、AI 产品演示、滚动叙事、Logo reveal 都有稳定套路。</p>
+        </div>
+        <span class="section-kicker" id="caseCount"></span>
+      </section>
+      <section class="case-grid" id="caseGrid" aria-live="polite"></section>
+      <div class="case-empty" id="caseEmpty" hidden>没有匹配案例。清空搜索或换一个关键词。</div>
+      <section class="section-head" aria-labelledby="termTitle">
+        <div>
+          <h2 id="termTitle">基础术语库</h2>
+          <p>这些是拆解和复刻 motion 的基础零件。先认识术语，再看上面的案例如何把零件组合成完整动效。</p>
+        </div>
+        <span class="section-kicker">38 个基础术语</span>
+      </section>
+      <section class="grid" id="termGrid" aria-live="polite"></section>
+      <div class="empty-state" id="emptyState" hidden>没有匹配术语。换一个关键词或清空筛选。</div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>本地术语站：面向 AE/motion 视频复刻，不替代官方文档。</span>
+        <span>建议按项目节奏逐步补充：每复刻一个视频，就把新术语和对应镜头加入索引。</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const categories = [
+      "全部",
+      "AE 时间轴",
+      "运动曲线",
+      "文字动效",
+      "遮罩与形状",
+      "UI 产品演示",
+      "其他路径"
+    ];
+
+    const terms = [
+      {
+        category: "AE 时间轴",
+        term: "关键帧",
+        en: "Keyframe",
+        tool: "After Effects",
+        summary: "记录某个时间点的属性值。motion 的基础不是“让元素移动”，而是在时间线上安排状态变化。",
+        ae: "选中图层属性后点秒表；常用 P/S/R/T 快捷键控制位置、缩放、旋转、不透明度。",
+        path: "Premiere、CapCut、Figma、CSS、GSAP 都有同类概念，只是控制精度不同。",
+        tags: ["timeline", "P/S/R/T", "基础"],
+        demo: "keyframe"
+      },
+      {
+        category: "运动曲线",
+        term: "缓动",
+        en: "Easing / Easy Ease",
+        tool: "After Effects F9",
+        summary: "让运动从线性变成有加速和减速的节奏。观感上会更接近真实物体，也更像专业 UI 动效。",
+        ae: "选中关键帧按 F9，再进 Graph Editor 调整速度曲线；不要只依赖默认 Easy Ease。",
+        path: "CSS 用 cubic-bezier；GSAP 用 ease；Framer Motion 用 transition 或 spring。",
+        tags: ["F9", "Graph Editor", "节奏"],
+        demo: "ease"
+      },
+      {
+        category: "运动曲线",
+        term: "速度图表",
+        en: "Speed Graph",
+        tool: "After Effects Graph Editor",
+        summary: "显示属性变化速度。峰值越高，动作中段越快；两端贴近零，进出越柔和。",
+        ae: "Graph Editor 切到 Edit Speed Graph；通过把手调 Keyframe Velocity 和 Influence。",
+        path: "在网页动效里对应 cubic-bezier 曲线和物理 spring 参数。",
+        tags: ["Speed Graph", "Velocity", "Influence"],
+        demo: "graph"
+      },
+      {
+        category: "运动曲线",
+        term: "速度影响",
+        en: "Keyframe Influence",
+        tool: "After Effects",
+        summary: "关键帧把手对前后速度的影响范围。影响越大，越容易形成明显的快进慢出。",
+        ae: "右键 Keyframe Velocity 或直接拖 Graph Editor 把手。UI 演示常用 60%-85% 的出入影响。",
+        path: "GSAP CustomEase、CSS cubic-bezier 的控制点本质上也在控制影响范围。",
+        tags: ["Influence", "快进慢出", "Bezier"],
+        demo: "influence"
+      },
+      {
+        category: "运动曲线",
+        term: "过冲",
+        en: "Overshoot",
+        tool: "AE / Expression / Graph",
+        summary: "元素越过目标一点再回到目标。常用于弹性、按钮反馈、标题入场，能增强冲击感。",
+        ae: "可用 Back/Elastic 曲线、表达式，或手动做三段关键帧：起点、越界点、落点。",
+        path: "CSS easeOutBack、GSAP back.out、Framer spring 都适合做过冲。",
+        tags: ["Back", "Elastic", "弹性"],
+        demo: "overshoot"
+      },
+      {
+        category: "运动曲线",
+        term: "预备动作",
+        en: "Anticipation",
+        tool: "Animation Principle",
+        summary: "主体动作前先反方向蓄力。观众能提前感知接下来要发生什么，动作会更有重量。",
+        ae: "主位移动前加 3-6 帧反向位移或反向缩放，再快速冲向目标。",
+        path: "所有动画工具通用，尤其适合图标、按钮、标题字块。",
+        tags: ["动画十二原则", "蓄力", "重量感"],
+        demo: "anticipation"
+      },
+      {
+        category: "运动曲线",
+        term: "跟随与拖尾",
+        en: "Follow Through / Overlap",
+        tool: "Animation Principle",
+        summary: "同组元素不同时停止，形成层级和惯性。视频中的菜单、卡片组、文字行都常这样处理。",
+        ae: "复制动画后错开 2-4 帧；或用父子级、表达式延迟跟随。",
+        path: "GSAP stagger、Framer staggerChildren、CSS animation-delay 都是同类处理。",
+        tags: ["Overlap", "延迟", "Stagger"],
+        demo: "follow"
+      },
+      {
+        category: "运动曲线",
+        term: "运动模糊",
+        en: "Motion Blur",
+        tool: "After Effects",
+        summary: "快速移动时产生拖影，让位移不显得干硬。轻微模糊通常比强模糊更高级。",
+        ae: "打开图层 Motion Blur 开关和合成总开关；高速转场可配合 CC Force Motion Blur。",
+        path: "网页中可用 filter blur 或拖尾层近似，但成本和质感不如离线渲染稳定。",
+        tags: ["Motion Blur", "拖影", "速度感"],
+        demo: "blur"
+      },
+      {
+        category: "AE 时间轴",
+        term: "保持关键帧",
+        en: "Hold Keyframe",
+        tool: "After Effects",
+        summary: "属性值不插值，直接跳变。适合节奏卡点、界面状态切换、硬切菜单状态。",
+        ae: "右键关键帧选择 Toggle Hold Keyframe；也可在曲线里做阶梯式变化。",
+        path: "CSS steps()、剪辑软件里的硬切、Figma prototype 的 instant transition 都类似。",
+        tags: ["Hold", "Steps", "卡点"],
+        demo: "hold"
+      },
+      {
+        category: "AE 时间轴",
+        term: "锚点",
+        en: "Anchor Point",
+        tool: "After Effects Y",
+        summary: "图层旋转、缩放的中心点。按钮弹出、卡片翻转、窗口展开是否自然，通常取决于锚点位置。",
+        ae: "用 Pan Behind Tool 移动锚点；旋转菜单、弹窗建议把锚点放在真实生长点。",
+        path: "CSS transform-origin、Figma Smart Animate 的 origin 也是同一逻辑。",
+        tags: ["Anchor Point", "Transform Origin", "中心点"],
+        demo: "anchor"
+      },
+      {
+        category: "AE 时间轴",
+        term: "空对象",
+        en: "Null Object",
+        tool: "After Effects",
+        summary: "不渲染的控制层。用它统一控制一组图层的位置、旋转、缩放、相机运动。",
+        ae: "Layer > New > Null Object；把其他图层 Parent 到 Null 上，再给 Null 做动画。",
+        path: "C4D/Blender 的 Empty、Rive 的骨骼控制、网页组件容器都有类似用途。",
+        tags: ["Null", "Control Layer", "父级"],
+        demo: "null"
+      },
+      {
+        category: "AE 时间轴",
+        term: "父子级",
+        en: "Parenting",
+        tool: "After Effects Pick Whip",
+        summary: "子图层跟随父图层运动。适合 UI 组件组、角色肢体、相机控制、复杂标题结构。",
+        ae: "用 Pick Whip 连接父级；父级负责整体位移，子级负责局部细节。",
+        path: "Figma component、DOM 父子节点、C4D hierarchy 都是同类组织方式。",
+        tags: ["Parenting", "Pick Whip", "层级"],
+        demo: "parent"
+      },
+      {
+        category: "AE 时间轴",
+        term: "预合成",
+        en: "Pre-compose / Precomp",
+        tool: "After Effects",
+        summary: "把一组图层打包成独立合成。能减少时间线复杂度，也方便整体加遮罩、变形、镜头运动。",
+        ae: "选中图层 Ctrl+Shift+C；标题、UI 卡片、页面模块建议先预合成再做整体动画。",
+        path: "剪辑里的嵌套序列、Figma component、网页组件封装都对应预合成思路。",
+        tags: ["Precomp", "Nested Composition", "组织"],
+        demo: "precomp"
+      },
+      {
+        category: "遮罩与形状",
+        term: "轨道遮罩",
+        en: "Track Matte",
+        tool: "After Effects",
+        summary: "用一个图层的透明度或亮度决定另一个图层哪里可见。常用于文字、图像、UI 的局部露出。",
+        ae: "在 TrkMat 里选 Alpha Matte 或 Luma Matte；AE 新版可直接选择 matte 图层。",
+        path: "CSS mask、clip-path、SVG mask、Figma mask 都能做相近效果。",
+        tags: ["Alpha Matte", "Luma Matte", "Mask"],
+        demo: "matte"
+      },
+      {
+        category: "遮罩与形状",
+        term: "遮罩揭示",
+        en: "Mask Reveal",
+        tool: "After Effects",
+        summary: "通过遮罩移动或缩放，让内容像被擦出、切出、推开。产品演示中最常见的高级感来源之一。",
+        ae: "给 Shape/Mask Path 或 Matte 层做位置、缩放动画；配合 Ease Out 避免机械感。",
+        path: "CSS clip-path inset、overflow hidden、SVG mask 适合网页原型复刻。",
+        tags: ["Reveal", "Clip", "转场"],
+        demo: "mask"
+      },
+      {
+        category: "遮罩与形状",
+        term: "描边路径",
+        en: "Trim Paths",
+        tool: "After Effects Shape Layer",
+        summary: "让线条沿路径生长或消失。常用于图标线描、路径引导、Logo reveal、流程线。",
+        ae: "Shape Layer > Add > Trim Paths；动画 End、Start、Offset。",
+        path: "SVG stroke-dasharray / stroke-dashoffset 是网页里的对应方法。",
+        tags: ["Shape Layer", "Stroke", "Logo Reveal"],
+        demo: "trim"
+      },
+      {
+        category: "遮罩与形状",
+        term: "重复器",
+        en: "Repeater",
+        tool: "After Effects Shape Layer",
+        summary: "把一个形状程序化复制成一组。适合加载动画、声波、背景纹理、放射线。",
+        ae: "Shape Layer > Add > Repeater；调 Copies、Transform Repeater、Offset。",
+        path: "Cavalry、CSS nth-child、SVG use、JS 循环都能生成同类结构。",
+        tags: ["Repeater", "Pattern", "程序化"],
+        demo: "repeater"
+      },
+      {
+        category: "遮罩与形状",
+        term: "形状变形",
+        en: "Shape Morph",
+        tool: "After Effects Shape Path",
+        summary: "一个形状变成另一个形状。用于图标切换、Logo 变体、抽象转场。",
+        ae: "两个 Shape Path 顶点数量最好一致；复杂图形可先在 Illustrator 统一路径结构。",
+        path: "SVG morph、Rive、Lottie 都适合矢量形变；网页可用 flubber 等库。",
+        tags: ["Path", "Morph", "Logo"],
+        demo: "morph"
+      },
+      {
+        category: "AE 时间轴",
+        term: "表达式",
+        en: "Expression",
+        tool: "After Effects JavaScript",
+        summary: "用代码控制属性。适合循环、随机、跟随、延迟、自动排布，减少手动关键帧。",
+        ae: "Alt 点秒表写表达式；常见有 wiggle()、loopOut()、valueAtTime()。",
+        path: "GSAP、Canvas、p5.js、Rive State Machine 都能把规则转成可控动画。",
+        tags: ["wiggle", "loopOut", "自动化"],
+        demo: "expression"
+      },
+      {
+        category: "文字动效",
+        term: "动态排版",
+        en: "Kinetic Typography",
+        tool: "After Effects",
+        summary: "让文字成为主体运动元素，而不是静态字幕。节奏、字重、缩放、切换决定信息冲击力。",
+        ae: "拆分文本层或用 Text Animator；关键是按语义分组，不是一字一句平均动。",
+        path: "Premiere MOGRT、CapCut 文本模板、CSS/GSAP 文本动画都可实现。",
+        tags: ["Typography", "节奏", "标题"],
+        demo: "kinetic"
+      },
+      {
+        category: "文字动效",
+        term: "打字机效果",
+        en: "Type-on Effect",
+        tool: "After Effects Text Animator",
+        summary: "文字按字符或词逐步出现。适合 AI 输入、命令行、搜索框、Prompt 生成类画面。",
+        ae: "Text Animator 加 Opacity，Range Selector 从 0 到 100；或用表达式控制字符数。",
+        path: "CSS steps()、JS substring、GSAP TextPlugin 都能做。",
+        tags: ["Type-on", "Prompt", "AI 演示"],
+        demo: "typeon"
+      },
+      {
+        category: "文字动效",
+        term: "文本动画器",
+        en: "Text Animator",
+        tool: "After Effects",
+        summary: "AE 文本层内置的动画系统，可对字符、词、行分别控制位置、缩放、旋转、不透明度。",
+        ae: "Animate 菜单添加 Position/Opacity/Scale，再用 Range Selector 控制范围。",
+        path: "网页中可把每个字包成 span，再用 stagger 动画；Lottie 可导出 AE 文本动效。",
+        tags: ["Text Animator", "Character", "Line"],
+        demo: "textanim"
+      },
+      {
+        category: "文字动效",
+        term: "错峰入场",
+        en: "Stagger Animation",
+        tool: "AE / GSAP / Framer",
+        summary: "多个元素按固定延迟依次进入。观感上会形成节奏，而不是一整块同时出现。",
+        ae: "拆层后错开关键帧；Text Animator 用 Range Selector 和 Based On 控制字符/词/行。",
+        path: "GSAP stagger 最直接；Framer Motion 用 staggerChildren；CSS 用 animation-delay。",
+        tags: ["Stagger", "Delay", "节拍"],
+        demo: "stagger"
+      },
+      {
+        category: "文字动效",
+        term: "范围选择器",
+        en: "Range Selector",
+        tool: "After Effects Text Animator",
+        summary: "决定文本动画影响哪些字符、词或行。它是 AE 文字动效最核心的控制器。",
+        ae: "调 Start、End、Offset；Advanced 里改 Shape、Ease High、Ease Low。",
+        path: "网页里通常用字符索引、CSS 变量或 JS 分词来模拟。",
+        tags: ["Range Selector", "Offset", "Ease High"],
+        demo: "range"
+      },
+      {
+        category: "UI 产品演示",
+        term: "界面模型动画",
+        en: "UI Mockup Animation",
+        tool: "Figma + AE",
+        summary: "把静态界面拆成可动图层，表现产品使用过程。核心是状态变化清晰，而不是元素乱飞。",
+        ae: "Figma 分层导出 SVG/PNG，AE 中按组件预合成，重点做卡片、菜单、输入框、状态切换。",
+        path: "Figma Prototype、Rive、React + Framer Motion、Screen Studio 可做不同精度版本。",
+        tags: ["UI", "Mockup", "产品演示"],
+        demo: "ui"
+      },
+      {
+        category: "UI 产品演示",
+        term: "动画光标",
+        en: "Animated Cursor",
+        tool: "After Effects",
+        summary: "用光标引导观众视线和操作逻辑。好的光标运动会有停顿、点击反馈和路径预判。",
+        ae: "用 Shape 或 PNG 光标层；位置曲线用 Ease Out，点击时加缩放、圆环或按钮状态变化。",
+        path: "Screen Studio 可自动平滑鼠标；网页录屏可后期替换成 AE 光标。",
+        tags: ["Cursor", "Click", "引导"],
+        demo: "cursor"
+      },
+      {
+        category: "UI 产品演示",
+        term: "点击反馈",
+        en: "Click Feedback",
+        tool: "After Effects",
+        summary: "点击发生时的视觉确认。通常由按钮压缩、描边扩散、颜色变化、弹窗出现组成。",
+        ae: "点击点加 4-8 帧缩放压缩和圆环扩散；按钮状态切换要和光标落点对齐。",
+        path: "CSS :active、Framer whileTap、Rive interaction 都适合做实时反馈。",
+        tags: ["Feedback", "Button", "Ripple"],
+        demo: "click"
+      },
+      {
+        category: "UI 产品演示",
+        term: "常驻进度 UI",
+        en: "Persistent Progress UI",
+        tool: "After Effects",
+        summary: "在画面底部或侧边显示流程进度。它能让短视频结构更清楚，也利于复刻时控制段落时长。",
+        ae: "做一个全片预合成，按段落用 Hold Keyframe 或线性填充控制当前状态。",
+        path: "网页/产品 Demo 可用固定导航、步骤条、时间轴组件实现。",
+        tags: ["Progress", "结构", "章节"],
+        demo: "progress"
+      },
+      {
+        category: "UI 产品演示",
+        term: "镜头推进",
+        en: "Camera Push-in",
+        tool: "AE Camera / Scale",
+        summary: "画面缓慢放大以制造聚焦和推进感。产品演示中常用于从全局进入某个细节。",
+        ae: "2D 项目可直接缩放预合成；2.5D 项目用 Camera + Null 控制 Z 轴推进。",
+        path: "剪辑软件可用 Ken Burns；网页可用 transform scale；3D 软件用真实相机。",
+        tags: ["Camera", "Scale", "聚焦"],
+        demo: "camera"
+      },
+      {
+        category: "UI 产品演示",
+        term: "视差",
+        en: "Parallax / 2.5D",
+        tool: "After Effects 3D Layers",
+        summary: "不同深度的图层以不同速度移动。观感上从平面变成立体空间。",
+        ae: "开启 3D Layer，按 Z 轴分层，再用 Camera 或 Null 移动；远景慢、近景快。",
+        path: "网页滚动视差、Blender/C4D 多层相机、Figma 原型都可模拟。",
+        tags: ["2.5D", "Depth", "Camera"],
+        demo: "parallax"
+      },
+      {
+        category: "UI 产品演示",
+        term: "匹配剪辑",
+        en: "Match Cut",
+        tool: "Editing / AE",
+        summary: "前后镜头用相似形状、位置或运动方向衔接。能让转场显得连贯而不是突兀。",
+        ae: "让 A 镜头末帧和 B 镜头首帧的主体轮廓、中心点或运动方向对齐。",
+        path: "Premiere、DaVinci、CapCut 都可做；AE 适合处理图形和 UI 的精确匹配。",
+        tags: ["Transition", "Editing", "连贯"],
+        demo: "match"
+      },
+      {
+        category: "UI 产品演示",
+        term: "硬切加微淡化",
+        en: "Hard Cut + Micro Fade",
+        tool: "Editing / AE",
+        summary: "主体是硬切，但加极短淡化或模糊让画面不刺眼。常用于快节奏产品演示。",
+        ae: "转场处 2-4 帧 opacity 或 blur，仍保留硬切的节奏感。",
+        path: "剪辑软件里用 2-4 帧 Cross Dissolve 或 Dip，别拉得太长。",
+        tags: ["Hard Cut", "Micro Fade", "节奏"],
+        demo: "microfade"
+      },
+      {
+        category: "其他路径",
+        term: "Lottie",
+        en: "Bodymovin / Lottie",
+        tool: "AE + Bodymovin",
+        summary: "把 AE 矢量动画导出成 JSON，用于网页、App、产品界面里的轻量循环动效。",
+        ae: "尽量使用 Shape Layer、Trim Paths、Opacity、Position；少用复杂特效和位图。",
+        path: "适合图标、加载动画、空状态插画；不适合复杂视频质感。",
+        tags: ["JSON", "App", "Icon"],
+        demo: "lottie"
+      },
+      {
+        category: "其他路径",
+        term: "GSAP 时间线",
+        en: "GSAP Timeline",
+        tool: "Web Motion",
+        summary: "用代码精确编排网页动画。很适合把 AE 分镜转成可交互的网页动效。",
+        ae: "先在 AE 里确定关键节奏，再把持续时间、延迟、ease 翻译到 GSAP timeline。",
+        path: "ScrollTrigger 可做滚动叙事；CustomEase 可复刻 AE 曲线。",
+        tags: ["GSAP", "Timeline", "ScrollTrigger"],
+        demo: "gsap"
+      },
+      {
+        category: "其他路径",
+        term: "布局变形",
+        en: "Layout Morph",
+        tool: "Framer Motion",
+        summary: "组件在列表、卡片、弹窗之间平滑变形。适合 SaaS、Dashboard、产品官网互动。",
+        ae: "AE 中可用预合成和形状层模拟；真实产品页面更适合 Framer Motion 的 layoutId。",
+        path: "Framer Motion、View Transitions API、Rive 都能做状态间平滑过渡。",
+        tags: ["Framer Motion", "layoutId", "组件"],
+        demo: "framer"
+      },
+      {
+        category: "其他路径",
+        term: "状态机动画",
+        en: "State Machine",
+        tool: "Rive",
+        summary: "动画不只是播放，而是根据 hover、click、drag、数值输入切换状态。适合互动组件。",
+        ae: "AE 更偏时间线；若要实时交互，通常把视觉在 AE 探索，再交给 Rive 实现状态逻辑。",
+        path: "Rive State Machine、Lottie Interactivity、Web Animations API 都可做交互触发。",
+        tags: ["Rive", "Interaction", "State"],
+        demo: "rive"
+      },
+      {
+        category: "其他路径",
+        term: "程序化动效",
+        en: "Procedural Motion",
+        tool: "Cavalry / Houdini",
+        summary: "用规则、节点、数据生成动画。适合批量图形、信息可视化、品牌动态系统。",
+        ae: "AE 可用表达式和脚本做一部分；复杂节点逻辑更适合 Cavalry。",
+        path: "Cavalry、TouchDesigner、Houdini、p5.js 都属于更程序化的路径。",
+        tags: ["Cavalry", "Nodes", "数据"],
+        demo: "cavalry"
+      },
+      {
+        category: "其他路径",
+        term: "三维动态图形",
+        en: "3D Motion Graphics",
+        tool: "C4D / Blender",
+        summary: "用真实 3D 空间、材质、灯光、相机制造体积和质感。适合产品、Logo、科技视觉。",
+        ae: "AE 负责合成、文字、调色、后期；3D 主体通常在 Cinema 4D 或 Blender 中完成。",
+        path: "C4D + Redshift、Blender、Spline、Three.js 是常见路线。",
+        tags: ["C4D", "Blender", "Camera"],
+        demo: "c4d"
+      }
+    ];
+
+    const caseStudies = [
+      {
+        source: "Google Material",
+        title: "容器变换：卡片进入详情页",
+        en: "Container Transform",
+        summary: "同一个容器从小卡片扩展为详情面板，让用户感知“这是同一个对象的状态变化”。",
+        combo: ["Shared Element", "Mask Reveal", "Scale", "Fade", "Rounded Corner Morph"],
+        ae: "卡片预合成做 Scale/Position；外层用 Track Matte 控制可见范围；内容层延迟 3-5 帧淡入。",
+        use: "列表到详情、缩略图到编辑器、文件卡片到预览页。",
+        demo: "container"
+      },
+      {
+        source: "Google Material",
+        title: "共享轴：步骤流前进后退",
+        en: "Shared Axis Transition",
+        summary: "前后页面沿同一方向移动，表达流程顺序。X 轴适合横向步骤，Y 轴适合上下层级，Z 轴适合进入/退出。",
+        combo: ["Slide", "Fade", "Scale", "Ease Out", "Directional Continuity"],
+        ae: "两个页面预合成错位；离场页先淡出并滑走，入场页从同轴方向滑入，运动曲线保持一致。",
+        use: "设置向导、表单步骤、相册浏览、详情层级切换。",
+        demo: "sharedAxis"
+      },
+      {
+        source: "Google Material",
+        title: "淡穿：无空间关系的内容替换",
+        en: "Fade Through",
+        summary: "旧内容先消失，新内容再出现，中间有短暂空档。适合不强调方向关系的标签页、账号、状态切换。",
+        combo: ["Opacity", "Micro Scale", "Hold Gap", "Content Swap"],
+        ae: "旧层 0-40% 快速淡出，新层从 50% 后淡入；中间留 2-4 帧空档，避免两组内容叠影。",
+        use: "Tab 内容切换、设置页状态切换、空状态到结果页。",
+        demo: "fadeThrough"
+      },
+      {
+        source: "Microsoft Fluent",
+        title: "连接表面：保持空间连续性",
+        en: "Connected Surface",
+        summary: "两个界面表面在移动、放大、阴影变化中保持联系，强化 Windows/桌面类产品的空间感。",
+        combo: ["Connected Animation", "Depth", "Elevation", "Shadow Lift"],
+        ae: "父级 Null 控制整体位移；两个 Surface 用相同速度图表；阴影和模糊随层级上升。",
+        use: "弹窗、侧边面板、Command palette、浮层详情。",
+        demo: "fluentConnected"
+      },
+      {
+        source: "Microsoft Fluent",
+        title: "命令菜单：轻量弹出与操作反馈",
+        en: "Command Menu Motion",
+        summary: "菜单不是突然出现，而是从触发点附近滑入、提起阴影，并在点击时给出压缩反馈。",
+        combo: ["Popover", "Ease Out", "Elevation", "Click Feedback", "Focus Ring"],
+        ae: "菜单整体 180-240ms 入场；按钮点击做 4 帧 scale 0.96；选项用 2 帧错峰淡入。",
+        use: "右键菜单、AI 命令框、快捷操作面板、悬浮工具栏。",
+        demo: "commandMenu"
+      },
+      {
+        source: "IBM Carbon",
+        title: "生产型列表：高密度数据的顺序揭示",
+        en: "Productive Data Reveal",
+        summary: "面向工作台和仪表盘，动效克制、短促、可预测，不抢信息阅读。",
+        combo: ["Productive Easing", "Stagger", "Mask Reveal", "Table Row Motion"],
+        ae: "每行/每列错开 2 帧；位移控制在 8-16px；尽量不用大幅弹性和炫光。",
+        use: "数据表、看板、管理后台、监控面板。",
+        demo: "carbonGrid"
+      },
+      {
+        source: "IBM Carbon",
+        title: "提示通知：表达型入场但不干扰任务",
+        en: "Expressive Notification",
+        summary: "通知需要被看见，但不应打断主流程。常用短距离位移、淡入和状态色边线。",
+        combo: ["Expressive Motion", "Toast", "Opacity", "Status Accent", "Auto Dismiss"],
+        ae: "Toast 从上方或右侧短位移进入，停留后淡出；状态色边线和进度条可同步出现。",
+        use: "保存成功、错误提示、系统状态、协作提醒。",
+        demo: "carbonAlert"
+      },
+      {
+        source: "Apple HIG",
+        title: "减少动态：从大位移改成透明度替代",
+        en: "Reduce Motion Alternative",
+        summary: "同一交互需要准备低动效版本。把大幅缩放、视差和飞入，替换为淡入、交叉淡化或局部高亮。",
+        combo: ["Accessibility", "Cross Fade", "Reduced Parallax", "Focus Highlight"],
+        ae: "为同一镜头做两套：完整版保留相机推进；Reduce Motion 版只做 opacity 和颜色变化。",
+        use: "移动端系统动效、官网长页、对可访问性要求高的产品。",
+        demo: "reducedMotion"
+      },
+      {
+        source: "社区常见",
+        title: "AI 产品演示：输入到生成结果",
+        en: "AI Prompt Flow",
+        summary: "这类短视频最常见：光标引导、打字、点击、处理中、结果网格揭示，一套结构讲完功能价值。",
+        combo: ["Animated Cursor", "Type-on", "Click Feedback", "Progress UI", "Result Reveal"],
+        ae: "光标层单独做；输入框文字用 Text Animator；结果卡片用 Track Matte 和 Stagger 依次出现。",
+        use: "AI 工具、SaaS 功能演示、自动生成类产品。",
+        demo: "aiFlow"
+      },
+      {
+        source: "社区常见",
+        title: "SaaS 仪表盘：指标卡逐步进入",
+        en: "Dashboard Onboarding",
+        summary: "先建立页面结构，再逐个激活关键指标。适合展示“系统正在变得有用”。",
+        combo: ["Stagger", "Counter Motion", "Mask Reveal", "Persistent Progress", "Soft Shadow"],
+        ae: "模块先从 8-12px 下方淡入；数字可用表达式或文本层切帧；核心卡片比次级卡片早 2-3 帧。",
+        use: "CRM、BI、运营后台、销售看板、财务工具。",
+        demo: "dashboard"
+      },
+      {
+        source: "社区常见",
+        title: "品牌标识揭示：线条到实体",
+        en: "Logo Reveal System",
+        summary: "先用线条建立轮廓，再填充、变形、落位。它是 Logo 片头和品牌动态系统的常用套路。",
+        combo: ["Trim Paths", "Shape Morph", "Overshoot", "Hold Keyframe", "Sound Hit"],
+        ae: "Shape Layer 用 Trim Paths 画轮廓；Logo 填充层用 Matte Reveal；落点加轻微 overshoot。",
+        use: "片头、栏目包装、发布会过场、品牌模板。",
+        demo: "logo"
+      },
+      {
+        source: "社区常见",
+        title: "滚动叙事：固定堆叠与进度线",
+        en: "Scroll Story Sequence",
+        summary: "画面固定，内容层按滚动/时间逐步堆叠、替换、推进。适合解释复杂流程。",
+        combo: ["Sticky Stack", "Parallax", "Progress Path", "Cross Fade", "Camera Push-in"],
+        ae: "AE 中按时间轴模拟滚动节奏；网页实现可用 GSAP ScrollTrigger pin + scrub。",
+        use: "产品官网、年度报告、案例页、长图视频化。",
+        demo: "scrollStory"
+      }
+    ];
+
+    const demoTemplates = {
+      keyframe: '<div class="demo-stage demo-keyframe"><div class="timeline"><span class="kf"></span><span class="kf"></span><span class="kf"></span></div></div>',
+      ease: '<div class="demo-stage demo-ease"><div class="rail"></div><span class="dot"></span></div>',
+      graph: '<div class="demo-stage demo-graph"><svg viewBox="0 0 260 100" aria-hidden="true"><line class="handle" x1="32" y1="74" x2="96" y2="74"></line><line class="handle" x1="164" y1="22" x2="230" y2="22"></line><path d="M32 74 C96 74 150 22 230 22"></path><circle cx="32" cy="74" r="6" fill="#191816"></circle><circle cx="230" cy="22" r="6" fill="#191816"></circle></svg></div>',
+      influence: '<div class="demo-stage demo-influence"><svg viewBox="0 0 260 100" aria-hidden="true"><g class="handle"><line x1="35" y1="68" x2="120" y2="68"></line><circle cx="120" cy="68" r="5" fill="#c65f44"></circle></g><path d="M35 68 C120 68 142 20 226 20"></path><circle cx="35" cy="68" r="6" fill="#191816"></circle><circle cx="226" cy="20" r="6" fill="#191816"></circle></svg></div>',
+      overshoot: '<div class="demo-stage demo-overshoot"><div class="rail"></div><span class="dot"></span></div>',
+      anticipation: '<div class="demo-stage demo-anticipation"><div class="block"></div></div>',
+      follow: '<div class="demo-stage demo-follow"><div class="tail"><span></span><span></span><span></span><span></span></div></div>',
+      blur: '<div class="demo-stage demo-blur"><div class="blur-ball"></div></div>',
+      hold: '<div class="demo-stage demo-hold"><div class="steps"><span></span><span></span><span></span><span></span></div></div>',
+      anchor: '<div class="demo-stage demo-anchor"><div class="shape"><span class="pin"></span></div></div>',
+      null: '<div class="demo-stage demo-null"><div class="orbit"><span class="center"></span><span class="child a"></span><span class="child b"></span><span class="child c"></span></div></div>',
+      parent: '<div class="demo-stage demo-parent"><div class="parent-box"><span class="node"></span><span class="node"></span><span class="node"></span></div></div>',
+      precomp: '<div class="demo-stage demo-precomp"><div class="comp"><span></span><span></span><span></span></div></div>',
+      matte: '<div class="demo-stage demo-matte"><div class="matte-row"><span class="cover"></span></div></div>',
+      mask: '<div class="demo-stage demo-mask"><div class="mask-row"><span class="reveal"></span></div></div>',
+      trim: '<div class="demo-stage demo-trim"><svg viewBox="0 0 260 100" aria-hidden="true"><path d="M30 70 C70 10 120 92 162 34 S222 28 236 72"></path></svg></div>',
+      repeater: '<div class="demo-stage demo-repeater"><div class="repeaters"><span></span><span></span><span></span><span></span><span></span></div></div>',
+      morph: '<div class="demo-stage demo-morph"><div class="morph"></div></div>',
+      expression: '<div class="demo-stage demo-expression"><div class="wiggle"><span></span><span></span><span></span></div></div>',
+      kinetic: '<div class="demo-stage demo-kinetic"><div class="word">MOTION</div></div>',
+      typeon: '<div class="demo-stage demo-typeon"><div class="type-text">prompting...</div></div>',
+      textanim: '<div class="demo-stage demo-textanim"><div class="letters"><span>T</span><span>Y</span><span>P</span><span>E</span><span>S</span></div></div>',
+      stagger: '<div class="demo-stage demo-stagger"><div class="bars"><span></span><span></span><span></span><span></span></div></div>',
+      range: '<div class="demo-stage demo-range"><div class="range-text">Range Selector</div></div>',
+      ui: '<div class="demo-stage demo-ui"><div class="mockup"><span class="thumb"></span><span class="lines"><span></span><span></span><span></span></span></div></div>',
+      cursor: '<div class="demo-stage demo-cursor"><div class="screen"><span class="target"></span><span class="pointer"></span></div></div>',
+      click: '<div class="demo-stage demo-click"><div class="click-button">Click</div></div>',
+      progress: '<div class="demo-stage demo-progress"><div class="progress-wrap"><div class="cells"><span></span><span></span><span></span><span></span></div><div class="bar"><span></span></div></div></div>',
+      camera: '<div class="demo-stage demo-camera"><div class="scene"><span></span><span></span><span></span></div></div>',
+      parallax: '<div class="demo-stage demo-parallax"><div class="layers"><span class="layer"></span><span class="layer"></span><span class="layer"></span></div></div>',
+      match: '<div class="demo-stage demo-match"><div class="match-stage"><span class="circle"></span><span class="square"></span></div></div>',
+      microfade: '<div class="demo-stage demo-microfade"><div class="fade-stack"><span>A</span><span>B</span></div></div>',
+      lottie: '<div class="demo-stage demo-lottie"><div class="icon-loop"></div></div>',
+      gsap: '<div class="demo-stage demo-gsap"><div class="timeline-ui"><div class="track"><span></span></div><div class="track"><span></span></div><div class="track"><span></span></div></div></div>',
+      framer: '<div class="demo-stage demo-framer"><div class="layout-box"><span class="tile"></span><span class="tile"></span></div></div>',
+      rive: '<div class="demo-stage demo-rive"><div class="state-machine"><span class="state">idle</span><span class="state">hover</span><span class="state">tap</span><span class="pulse"></span></div></div>',
+      cavalry: '<div class="demo-stage demo-cavalry"><div class="nodes"><span></span><span></span><span></span></div></div>',
+      c4d: '<div class="demo-stage demo-c4d"><div class="cube"><span></span><span></span><span></span></div></div>'
+    };
+
+    const caseDemoTemplates = {
+      container: '<div class="case-stage case-container-transform"><div class="mini-card"></div></div>',
+      sharedAxis: '<div class="case-stage case-shared-axis"><div class="axis-frame"><span class="screen"></span><span class="screen"></span></div></div>',
+      fadeThrough: '<div class="case-stage case-fade-through"><div class="fade-frame"><div class="pane"><span></span><i></i></div><div class="pane"><i></i><span></span></div></div></div>',
+      fluentConnected: '<div class="case-stage case-fluent-connected"><div class="fluent-stage"><span class="surface"></span><span class="line"></span><span class="surface"></span></div></div>',
+      commandMenu: '<div class="case-stage case-command-menu"><div class="menu-shell"><div class="menu"><span></span><span></span><span></span></div></div></div>',
+      carbonGrid: '<div class="case-stage case-carbon-grid"><div class="carbon-grid"><span></span><span></span><span></span><span></span></div></div>',
+      carbonAlert: '<div class="case-stage case-carbon-alert"><div class="toast"><span></span><span></span></div></div>',
+      reducedMotion: '<div class="case-stage case-reduced-motion"><div class="reduced"><span class="mode"></span><span class="mode"></span></div></div>',
+      aiFlow: '<div class="case-stage case-ai-flow"><div class="ai-demo"><div class="prompt"></div><span class="cursor"></span><div class="result"><span></span><span></span><span></span><span></span></div></div></div>',
+      dashboard: '<div class="case-stage case-dashboard"><div class="dash"><div class="metric"><span></span><span></span></div><div class="metric"><span></span><span></span></div><div class="metric"><span></span><span></span></div><div class="metric"><span></span><span></span></div></div></div>',
+      logo: '<div class="case-stage case-logo"><div class="logo-mark"></div></div>',
+      scrollStory: '<div class="case-stage case-scroll-story"><div class="scroll-stack"><span class="panel"></span><span class="panel"></span><span class="panel"></span><div class="progress-path"><span></span></div></div></div>'
+    };
+
+    const grid = document.getElementById("termGrid");
+    const caseGrid = document.getElementById("caseGrid");
+    const filters = document.getElementById("filters");
+    const searchInput = document.getElementById("searchInput");
+    const resultCount = document.getElementById("resultCount");
+    const caseCount = document.getElementById("caseCount");
+    const emptyState = document.getElementById("emptyState");
+    const caseEmpty = document.getElementById("caseEmpty");
+    const pauseButton = document.getElementById("pauseButton");
+    const resetButton = document.getElementById("resetButton");
+
+    let activeCategory = "全部";
+
+    function termMatches(term, query) {
+      if (!query) return true;
+      const haystack = [
+        term.category,
+        term.term,
+        term.en,
+        term.tool,
+        term.summary,
+        term.ae,
+        term.path,
+        term.tags.join(" ")
+      ].join(" ").toLowerCase();
+      return haystack.includes(query.toLowerCase());
+    }
+
+    function caseMatches(item, query) {
+      if (!query) return true;
+      const haystack = [
+        item.source,
+        item.title,
+        item.en,
+        item.summary,
+        item.combo.join(" "),
+        item.ae,
+        item.use
+      ].join(" ").toLowerCase();
+      return haystack.includes(query.toLowerCase());
+    }
+
+    function renderFilters() {
+      filters.innerHTML = categories.map((category) => `
+        <button class="filter-button" type="button" data-category="${category}" aria-pressed="${category === activeCategory}">
+          ${category}
+        </button>
+      `).join("");
+    }
+
+    function renderTerms() {
+      const query = searchInput.value.trim();
+      const shown = terms.filter((term) => {
+        const categoryOk = activeCategory === "全部" || term.category === activeCategory;
+        return categoryOk && termMatches(term, query);
+      });
+
+      grid.innerHTML = shown.map((term) => `
+        <article class="term-card" data-category="${term.category}">
+          <div class="term-preview" aria-hidden="true">
+            ${demoTemplates[term.demo] || demoTemplates.ease}
+          </div>
+          <div class="term-main">
+            <div class="meta-row">
+              <span class="category">${term.category}</span>
+              <span class="tool">${term.tool}</span>
+            </div>
+            <div class="term-title">
+              <h2>${term.term}</h2>
+              <span>${term.en}</span>
+            </div>
+            <p class="summary">${term.summary}</p>
+          </div>
+          <div class="term-details">
+            <div class="detail-line"><b>AE 做法</b><span>${term.ae}</span></div>
+            <div class="detail-line"><b>其他路径</b><span>${term.path}</span></div>
+            <div class="tags">${term.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}</div>
+          </div>
+        </article>
+      `).join("");
+
+      resultCount.textContent = `当前显示 ${shown.length} / ${terms.length} 个术语`;
+      emptyState.hidden = shown.length !== 0;
+    }
+
+    function renderCases() {
+      const query = searchInput.value.trim();
+      const shown = caseStudies.filter((item) => caseMatches(item, query));
+
+      caseGrid.innerHTML = shown.map((item) => `
+        <article class="case-card">
+          <div class="case-preview" aria-hidden="true">
+            ${caseDemoTemplates[item.demo] || caseDemoTemplates.container}
+          </div>
+          <div class="case-body">
+            <div class="case-meta">
+              <span class="case-source">${item.source}</span>
+              <span>${item.en}</span>
+            </div>
+            <h3>${item.title}</h3>
+            <p>${item.summary}</p>
+          </div>
+          <div class="case-details">
+            <div class="combo-line"><b>组合链</b><div class="combo-pills">${item.combo.map((tag) => `<span>${tag}</span>`).join("")}</div></div>
+            <div class="combo-line"><b>AE 拆法</b><span>${item.ae}</span></div>
+            <div class="combo-line"><b>适合场景</b><span>${item.use}</span></div>
+          </div>
+        </article>
+      `).join("");
+
+      caseCount.textContent = `当前显示 ${shown.length} / ${caseStudies.length} 个组合案例`;
+      caseEmpty.hidden = shown.length !== 0;
+    }
+
+    filters.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      renderFilters();
+      renderTerms();
+    });
+
+    searchInput.addEventListener("input", () => {
+      renderTerms();
+      renderCases();
+    });
+
+    pauseButton.addEventListener("click", () => {
+      const paused = document.body.classList.toggle("motion-paused");
+      pauseButton.setAttribute("aria-pressed", String(paused));
+      pauseButton.textContent = paused ? "继续动效" : "暂停动效";
+    });
+
+    resetButton.addEventListener("click", () => {
+      activeCategory = "全部";
+      searchInput.value = "";
+      document.body.classList.remove("motion-paused");
+      pauseButton.setAttribute("aria-pressed", "false");
+      pauseButton.textContent = "暂停动效";
+      renderFilters();
+      renderTerms();
+      renderCases();
+      searchInput.focus();
+    });
+
+    renderFilters();
+    renderCases();
+    renderTerms();
+  </script>
+</body>
+</html>

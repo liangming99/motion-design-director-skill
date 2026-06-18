@@ -1,0 +1,4 @@
+interface:
+  display_name: "Motion Design Director"
+  short_description: "High-standard motion design guidance and critique."
+  default_prompt: "Use $motion-design-director to guide or critique a Motion animation with precise terminology and mock references."
