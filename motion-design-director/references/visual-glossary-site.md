@@ -4,17 +4,21 @@ Use this reference when the user needs a visual learning aid, motion example lib
 
 ## Asset
 
-- Local asset: `assets/visual-glossary/index.html`
+- Local asset directory: `assets/visual-glossary/`
+- Entry file: `assets/visual-glossary/index.html`
+- Open helper: `scripts/open-visual-glossary.ps1`
 - Source artifact copied from: `outputs/ae-motion-terms/index.html`
-- Contents: 38 basic motion terms, 12 combination cases, 8 reference links, search/filter controls, pause control, CSS/SVG motion demos.
+- Contents: 38 basic motion terms, 12 combination cases, 8 reference links, search/filter controls, pause control, CSS/SVG motion demos, and bundled verification screenshots.
 
 ## How to Reuse
 
 - For terminology questions, prefer [motion-pattern-catalog.md](motion-pattern-catalog.md) first because it is concise and context-friendly.
 - For visual comparison or mock requests, inspect or copy patterns from `assets/visual-glossary/index.html`.
+- When the user wants to see examples manually, open `assets/visual-glossary/index.html`. On Windows, run `scripts/open-visual-glossary.ps1`.
 - For a new HTML mock, reuse the site's structure only when it helps: filter bar, case cards, animated preview stage, pause/reset controls, and compact Chinese explanations.
 - Do not paste the whole site into the answer. Reference it as a local asset or adapt the relevant pattern into a new mock.
 - If the workspace already has a newer `outputs/ae-motion-terms/index.html`, compare timestamps before copying from the skill asset.
+- Keep `assets/visual-glossary/` as a whole directory. If future versions add CSS, JS, images, fonts, or nested pages, copy the whole directory rather than only `index.html`.
 
 ## Useful Sections
 

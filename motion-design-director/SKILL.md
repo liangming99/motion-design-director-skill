@@ -22,7 +22,13 @@ Act as a motion director, not an agreeable assistant. Raise the aesthetic bar, n
 3. If the user asks for names, professional phrasing, or how to describe effects, run **Terminology Mode**.
 4. If words are insufficient or multiple motion feels are plausible, run **Mock Mode**.
 
-Load [references/motion-pattern-catalog.md](references/motion-pattern-catalog.md) when you need pattern names, combination recipes, or terminology beyond the obvious. Load [references/visual-glossary-site.md](references/visual-glossary-site.md) when the user needs visual examples, a reusable terminology/case website, or an HTML mock based on the existing glossary site.
+Load [references/motion-pattern-catalog.md](references/motion-pattern-catalog.md) when you need pattern names, combination recipes, or terminology beyond the obvious. Load [references/visual-glossary-site.md](references/visual-glossary-site.md) when the user needs visual examples, wants to manually browse motion terms/cases, asks to open the glossary website, or needs an HTML mock based on the existing glossary site.
+
+## Visual Glossary Website
+
+The skill includes a browsable local visual glossary at `assets/visual-glossary/index.html`. It contains animated term cards, combination cases, filters, search, pause controls, and reference links.
+
+When the user says they do not understand a term, wants to browse examples, or asks to open the motion glossary/site, offer or open this file directly. On Windows, run `scripts/open-visual-glossary.ps1`; otherwise provide the absolute path to `assets/visual-glossary/index.html` or open it with the local browser tool. If the installed skill has nested assets beside `index.html`, keep them together and open the `index.html` from that directory.
 
 ## Direction Mode
 

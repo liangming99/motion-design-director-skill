@@ -54,7 +54,20 @@ The skill is also model-invoked for motion design tasks because its `SKILL.md` d
 - `motion-design-director/SKILL.md`: main skill workflow.
 - `motion-design-director/references/motion-pattern-catalog.md`: concise terminology and combination pattern reference.
 - `motion-design-director/references/visual-glossary-site.md`: instructions for reusing the visual glossary site.
-- `motion-design-director/assets/visual-glossary/index.html`: local visual glossary with motion terms, combination cases, animated demos, filters, and pause controls.
+- `motion-design-director/assets/visual-glossary/`: local visual glossary site with motion terms, combination cases, animated demos, filters, pause controls, and bundled verification screenshots.
+- `motion-design-director/scripts/open-visual-glossary.ps1`: Windows helper for opening the local visual glossary.
+
+Open the visual glossary manually on Windows:
+
+```powershell
+.\motion-design-director\scripts\open-visual-glossary.ps1
+```
+
+Or open this file directly in a browser:
+
+```text
+motion-design-director/assets/visual-glossary/index.html
+```
 
 ## Design Stance
 
